@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kuis - Belajar Web Interaktif Kelas X SMK</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="wrap">
+<aside>
+<h1>Belajar Web Interaktif</h1>
+<p>Kelas X SMK · HTML, CSS, JavaScript</p>
+<nav id="nav">
+<a href="../index.html">Beranda</a>
+<a href="html.html">1. HTML <span class="done" id="d-html">✔</span></a>
+<a href="css.html">2. CSS <span class="done" id="d-css">✔</span></a>
+<a href="js.html">3. JavaScript <span class="done" id="d-js">✔</span></a>
+<a href="kuis.html" aria-current="true">Kuis <span class="done" id="d-kuis">✔</span></a>
+</nav>
+<button id="theme" type="button">Ganti tema</button>
+</aside>
+<main>
+<section class="panel on" id="p-kuis">
+<h2>Kuis</h2>
+<p class="lead">Setiap kali kuis dimulai, 25 soal diambil secara acak dari bank lebih dari 100 soal, dan urutan pilihan jawabannya juga diacak. Pilih satu jawaban untuk tiap soal.</p>
+<div id="quiz"></div>
+<p class="score" id="score"></p>
+<button class="b p" id="qreset" type="button">Acak 25 soal baru</button>
+</section>
+<div class="pn"><a href="js.html">← JavaScript</a></div>
+</main>
+</div>
+<script src="../js/main.js"></script>
+<script src="../js/soal.js"></script>
+<script src="../js/kuis.js"></script>
+</body>
+</html>

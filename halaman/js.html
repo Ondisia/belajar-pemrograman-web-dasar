@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JavaScript - Belajar Web Interaktif Kelas X SMK</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="wrap">
+<aside>
+<h1>Belajar Web Interaktif</h1>
+<p>Kelas X SMK · HTML, CSS, JavaScript</p>
+<nav id="nav">
+<a href="../index.html">Beranda</a>
+<a href="html.html">1. HTML <span class="done" id="d-html">✔</span></a>
+<a href="css.html">2. CSS <span class="done" id="d-css">✔</span></a>
+<a href="js.html" aria-current="true">3. JavaScript <span class="done" id="d-js">✔</span></a>
+<a href="kuis.html">Kuis <span class="done" id="d-kuis">✔</span></a>
+</nav>
+<button id="theme" type="button">Ganti tema</button>
+</aside>
+<main>
+<section class="panel on" id="p-js">
+<h2>JavaScript</h2>
+<p class="lead">JavaScript membuat halaman bisa bereaksi: menghitung, mengubah isi halaman, dan menanggapi klik atau ketikan pengguna.</p>
+
+<details open><summary>Variabel dan tipe data</summary>
+<p>Gunakan <code>let</code> untuk nilai yang bisa berubah dan <code>const</code> untuk nilai tetap.</p>
+<pre><code>const nama = "Sinta";      // string (teks)
+let umur = 16;             // number (angka)
+let aktif = true;          // boolean (benar/salah)
+console.log("Halo, " + nama);</code></pre>
+</details>
+
+<details><summary>Percabangan dan perulangan</summary>
+<pre><code>if (umur &gt;= 17) {
+  console.log("Boleh membuat KTP");
+} else {
+  console.log("Belum cukup umur");
+}
+
+for (let i = 1; i &lt;= 3; i++) {
+  console.log("Perulangan ke-" + i);
+}</code></pre>
+</details>
+
+<details><summary>Fungsi</summary>
+<p>Fungsi adalah blok kode yang bisa dipakai berulang kali.</p>
+<pre><code>function luasPersegi(sisi) {
+  return sisi * sisi;
+}
+console.log(luasPersegi(5)); // 25</code></pre>
+</details>
+
+<details><summary>DOM dan event</summary>
+<p>DOM adalah representasi halaman HTML yang bisa diubah lewat JavaScript. Langkahnya: pilih elemen dengan <code>document.getElementById()</code>, pasang pendengar event dengan <code>addEventListener()</code>, lalu ubah isinya, misalnya lewat <code>textContent</code>. Event yang umum: <code>click</code>, <code>input</code>, <code>submit</code>.</p>
+</details>
+
+<details><summary>Operator</summary>
+<div class="tw"><table>
+<tr><th>Jenis</th><th>Operator</th><th>Contoh</th></tr>
+<tr><td>Aritmatika</td><td><code>+ - * / % **</code></td><td><code>7 % 3</code> menghasilkan 1, <code>2 ** 3</code> menghasilkan 8</td></tr>
+<tr><td>Penugasan</td><td><code>= += -= ++ --</code></td><td><code>skor += 10</code> sama dengan <code>skor = skor + 10</code></td></tr>
+<tr><td>Perbandingan</td><td><code>=== !== &gt; &lt; &gt;= &lt;=</code></td><td><code>5 === "5"</code> bernilai false</td></tr>
+<tr><td>Logika</td><td><code>&amp;&amp;</code> (dan), <code>||</code> (atau), <code>!</code> (bukan)</td><td><code>umur &gt; 15 &amp;&amp; aktif</code></td></tr>
+</table></div>
+</details>
+
+<details><summary>String dan template literal</summary>
+<pre><code>const nama = "Sinta";
+console.log(`Halo, ${nama}!`);      // template literal dengan backtick
+console.log(nama.length);           // 5
+console.log(nama.toUpperCase());    // SINTA
+console.log(nama.includes("in"));   // true
+console.log(nama.slice(0, 3));      // Sin</code></pre>
+<p>Template literal memakai tanda backtick dan <code>${...}</code> untuk menyisipkan nilai, lebih rapi daripada menyambung dengan tanda plus.</p>
+</details>
+
+<details><summary>Array dan object</summary>
+<pre><code>const buah = ["apel", "jeruk"];
+buah.push("mangga");        // tambah di akhir
+console.log(buah[0]);       // apel
+buah.forEach(function (b) { console.log(b); });
+
+const siswa = { nama: "Budi", kelas: "X RPL", nilai: 85 };
+console.log(siswa.nama);    // Budi
+siswa.nilai = 90;           // ubah isi</code></pre>
+<p>Array menyimpan daftar nilai berurutan (indeks mulai dari 0). Object menyimpan data berpasangan <code>kunci: nilai</code>, cocok untuk menggambarkan satu benda seperti siswa atau produk.</p>
+</details>
+
+<details><summary>Mengambil dan mengolah input pengguna</summary>
+<pre><code>const kolom = document.getElementById("nama");
+console.log(kolom.value);      // isi input selalu berupa string
+
+const a = Number("12");         // ubah teks ke angka
+console.log(a + 3);             // 15</code></pre>
+<p>Isi kolom input selalu berupa teks. Ubah dengan <code>Number()</code> atau <code>parseInt()</code> sebelum dihitung, kalau tidak, <code>"12" + 3</code> menghasilkan <code>"123"</code>.</p>
+</details>
+
+<details><summary>Mengubah tampilan lewat JavaScript</summary>
+<pre><code>const kotak = document.getElementById("judul");
+kotak.style.color = "teal";            // ubah style langsung
+kotak.classList.add("aktif");          // tambah class
+kotak.classList.toggle("gelap");       // pasang atau lepas class
+
+const item = document.createElement("li"); // buat elemen baru
+item.textContent = "Item baru";
+document.body.appendChild(item);           // tempel ke halaman</code></pre>
+<p>Cara yang lebih rapi adalah menyiapkan gaya di CSS, lalu JavaScript hanya menambah atau melepas class.</p>
+</details>
+
+<details><summary>Memasang JavaScript dan mencari kesalahan</summary>
+<pre><code>&lt;script src="app.js" defer&gt;&lt;/script&gt;</code></pre>
+<p>Letakkan script di akhir <code>&lt;body&gt;</code>, atau di <code>&lt;head&gt;</code> dengan atribut <code>defer</code>, supaya elemen HTML sudah ada saat kode berjalan. Untuk mencari kesalahan, buka browser lalu tekan F12 dan pilih tab Console.</p>
+<div class="tw"><table>
+<tr><th>Pesan error</th><th>Penyebab umum</th></tr>
+<tr><td><code>SyntaxError</code></td><td>Salah tulis, misalnya kurung atau tanda kutip tidak ditutup</td></tr>
+<tr><td><code>ReferenceError: x is not defined</code></td><td>Memakai variabel yang belum dibuat atau salah ketik nama</td></tr>
+<tr><td><code>Cannot read properties of null</code></td><td>Elemen tidak ditemukan, misalnya id salah atau script jalan sebelum HTML dimuat</td></tr>
+</table></div>
+</details>
+
+<details><summary>Kebiasaan baik menulis JavaScript</summary>
+<ul>
+<li>Beri nama variabel yang jelas dengan gaya camelCase, misalnya <code>totalBelanja</code>.</li>
+<li>Pakai <code>const</code> lebih dulu, ganti ke <code>let</code> hanya jika nilainya memang berubah.</li>
+<li>Pecah pekerjaan besar menjadi fungsi kecil yang masing-masing mengerjakan satu hal.</li>
+<li>Beri komentar singkat pada bagian yang tidak langsung jelas.</li>
+<li>Uji dengan <code>console.log()</code> setiap selesai satu bagian, jangan menunggu sampai semua kode selesai.</li>
+</ul>
+</details>
+
+<div class="lab">
+<h3>Lab JS: tombol interaktif</h3>
+<p style="margin-top:0">Halaman di bawah punya judul (<code>id="judul"</code>), tombol (<code>id="tombol"</code>), dan kotak input (<code>id="nama"</code>). Ubah kodenya, lalu klik Jalankan.</p>
+<div class="row">
+<button class="b p" id="js-run">Jalankan</button>
+<button class="b" data-js="hitung">Contoh penghitung</button>
+<button class="b" data-js="sapa">Contoh sapaan</button>
+<button class="b" data-js="fungsi">Contoh fungsi</button>
+</div>
+<textarea id="js-code" spellcheck="false" aria-label="Kode JavaScript"></textarea>
+<iframe id="js-out" title="Hasil JavaScript" sandbox="allow-scripts" style="height:260px;margin-top:10px"></iframe>
+</div>
+</section>
+<div class="pn"><a href="css.html">← CSS</a><a href="kuis.html">Kuis →</a></div>
+</main>
+</div>
+<script src="../js/main.js"></script>
+<script src="../js/lab-js.js"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CSS - Belajar Web Interaktif Kelas X SMK</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="wrap">
+<aside>
+<h1>Belajar Web Interaktif</h1>
+<p>Kelas X SMK · HTML, CSS, JavaScript</p>
+<nav id="nav">
+<a href="../index.html">Beranda</a>
+<a href="html.html">1. HTML <span class="done" id="d-html">✔</span></a>
+<a href="css.html" aria-current="true">2. CSS <span class="done" id="d-css">✔</span></a>
+<a href="js.html">3. JavaScript <span class="done" id="d-js">✔</span></a>
+<a href="kuis.html">Kuis <span class="done" id="d-kuis">✔</span></a>
+</nav>
+<button id="theme" type="button">Ganti tema</button>
+</aside>
+<main>
+<section class="panel on" id="p-css">
+<h2>CSS</h2>
+<p class="lead">CSS (Cascading Style Sheets) mengatur tampilan HTML: warna, ukuran, jarak, dan tata letak. Materi dibatasi sampai layout responsif.</p>
+
+<details open><summary>Sintaks dan cara memasang CSS</summary>
+<p>Aturan CSS terdiri dari selector, properti, dan nilai.</p>
+<pre><code>h1 {
+  color: teal;       /* properti: nilai; */
+  font-size: 2rem;
+}</code></pre>
+<p>Ada tiga cara memasang CSS. Yang paling dianjurkan adalah file eksternal:</p>
+<pre><code>&lt;link rel="stylesheet" href="style.css"&gt;</code></pre>
+</details>
+
+<details><summary>Selector dasar</summary>
+<div class="tw"><table>
+<tr><th>Selector</th><th>Contoh</th><th>Memilih</th></tr>
+<tr><td>Tag</td><td><code>p { }</code></td><td>Semua elemen p</td></tr>
+<tr><td>Class</td><td><code>.kartu { }</code></td><td>Elemen dengan <code>class="kartu"</code></td></tr>
+<tr><td>ID</td><td><code>#judul { }</code></td><td>Elemen dengan <code>id="judul"</code> (unik)</td></tr>
+<tr><td>Turunan</td><td><code>nav a { }</code></td><td>Semua a di dalam nav</td></tr>
+</table></div>
+</details>
+
+<details><summary>Satuan ukuran</summary>
+<p><code>px</code> bernilai tetap. <code>%</code> relatif terhadap elemen induk. <code>rem</code> relatif terhadap ukuran font dasar, cocok untuk teks. <code>vw</code> dan <code>vh</code> relatif terhadap lebar dan tinggi layar. Untuk layout responsif, utamakan <code>%</code>, <code>rem</code>, dan <code>fr</code>.</p>
+</details>
+
+<details><summary>Warna</summary>
+<pre><code>color: teal;                 /* nama warna */
+color: #0f766e;              /* hex: merah, hijau, biru */
+color: rgb(15, 118, 110);    /* nilai 0-255 */
+color: rgba(15, 118, 110, .5); /* dengan transparansi */
+color: hsl(175, 78%, 26%);   /* hue, saturation, lightness */</code></pre>
+<p>Pilih warna teks dan latar yang kontrasnya cukup tinggi supaya mudah dibaca, terutama di layar HP yang terkena sinar matahari.</p>
+</details>
+
+<details><summary>Teks dan font</summary>
+<pre><code>body {
+  font-family: "Segoe UI", Arial, sans-serif; /* cadangan font */
+  font-size: 1rem;
+  line-height: 1.6;       /* jarak antar baris */
+  font-weight: 700;       /* ketebalan */
+  text-align: justify;    /* left, center, right, justify */
+  text-decoration: none;  /* hapus garis bawah tautan */
+  text-transform: capitalize;
+}</code></pre>
+<p>Selalu tulis beberapa font dipisah koma. Jika font pertama tidak ada di perangkat, browser memakai font berikutnya.</p>
+</details>
+
+<details><summary>Latar, border, sudut, dan bayangan</summary>
+<pre><code>.kartu {
+  background-color: #fff;
+  background-image: url("pola.png");
+  border: 1px solid #ccc;
+  border-radius: 12px;                 /* sudut membulat */
+  box-shadow: 0 2px 8px rgba(0,0,0,.15); /* x, y, blur, warna */
+}</code></pre>
+<p><code>border-radius: 50%</code> pada elemen persegi membuatnya menjadi lingkaran.</p>
+</details>
+
+<details><summary>Cascade dan specificity: aturan mana yang menang?</summary>
+<p>Jika beberapa aturan mengenai elemen yang sama, browser memilih berdasarkan kekhususan (specificity), lalu urutan penulisan (yang terakhir menang).</p>
+<div class="tw"><table>
+<tr><th>Prioritas</th><th>Jenis</th></tr>
+<tr><td>Tertinggi</td><td>Inline style (<code>style="..."</code>)</td></tr>
+<tr><td>Tinggi</td><td>ID (<code>#judul</code>)</td></tr>
+<tr><td>Sedang</td><td>Class (<code>.kartu</code>)</td></tr>
+<tr><td>Rendah</td><td>Tag (<code>p</code>)</td></tr>
+</table></div>
+<p>Hindari <code>!important</code> kecuali terpaksa, karena membuat kode sulit dirawat. Sebagian properti seperti <code>color</code> dan <code>font-family</code> diwariskan dari elemen induk ke anaknya.</p>
+</details>
+
+<details><summary>Pseudo-class dan transisi</summary>
+<pre><code>a:hover { color: orange; }          /* saat kursor di atas */
+input:focus { outline: 3px solid gold; } /* saat dipilih */
+li:first-child { font-weight: 700; }
+tr:nth-child(even) { background: #eee; } /* baris genap */
+
+.tombol { transition: background-color .3s; }</code></pre>
+</details>
+
+<details><summary>Display dan position</summary>
+<div class="tw"><table>
+<tr><th>Nilai</th><th>Perilaku</th></tr>
+<tr><td><code>display: block</code></td><td>Mengisi lebar penuh dan mulai di baris baru (div, p, h1)</td></tr>
+<tr><td><code>display: inline</code></td><td>Mengalir bersama teks, tidak bisa diberi lebar dan tinggi (span, a)</td></tr>
+<tr><td><code>display: inline-block</code></td><td>Sebaris, tetapi bisa diberi lebar, tinggi, dan margin</td></tr>
+<tr><td><code>display: none</code></td><td>Elemen disembunyikan dan tidak memakai ruang</td></tr>
+<tr><td><code>position: relative</code></td><td>Posisi digeser dari tempat normalnya</td></tr>
+<tr><td><code>position: absolute</code></td><td>Diposisikan terhadap induk yang ber-position</td></tr>
+<tr><td><code>position: fixed</code></td><td>Menempel di layar meski halaman digulir</td></tr>
+<tr><td><code>position: sticky</code></td><td>Mengikuti gulir lalu menempel di batas yang ditentukan</td></tr>
+</table></div>
+</details>
+
+<details><summary>CSS Grid: layout dua dimensi</summary>
+<p>Flexbox cocok untuk satu arah, sedangkan Grid mengatur baris dan kolom sekaligus. Contoh grid responsif tanpa media query:</p>
+<pre><code>.galeri {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}</code></pre>
+<p>Artinya: buat kolom selebar minimal 200px, dan sebanyak mungkin kolom yang muat di layar. Di HP jadi 1 kolom, di layar lebar jadi banyak kolom.</p>
+</details>
+
+<details><summary>Tips layout responsif</summary>
+<ul>
+<li><b>Mobile-first:</b> tulis gaya dasar untuk layar kecil, lalu tambahkan <code>@media (min-width: ...)</code> untuk layar yang lebih besar.</li>
+<li><b>Teks fleksibel:</b> <code>font-size: clamp(1rem, 2.5vw, 1.5rem)</code> membuat ukuran huruf mengikuti lebar layar dengan batas minimum dan maksimum.</li>
+<li><b>Gambar:</b> beri <code>max-width: 100%; height: auto;</code> agar tidak melebar keluar layar.</li>
+<li><b>Tabel lebar:</b> bungkus dengan elemen ber-<code>overflow-x: auto</code> supaya bisa digeser.</li>
+<li><b>Uji:</b> tekan F12 di browser lalu klik ikon perangkat untuk mencoba berbagai ukuran layar.</li>
+</ul>
+<div class="tw"><table>
+<tr><th>Perangkat</th><th>Breakpoint umum</th></tr>
+<tr><td>HP</td><td>di bawah 600px</td></tr>
+<tr><td>Tablet</td><td>sekitar 768px</td></tr>
+<tr><td>Laptop</td><td>sekitar 1024px</td></tr>
+<tr><td>Desktop lebar</td><td>1200px ke atas</td></tr>
+</table></div>
+</details>
+
+<div class="lab">
+<h3>Lab 1: Box model</h3>
+<p style="margin-top:0">Setiap elemen adalah kotak berlapis: isi, <b>padding</b> (jarak ke tepi), <b>border</b> (garis tepi), dan <b>margin</b> (jarak ke elemen lain).</p>
+<div class="row">
+<label class="f">Padding <input type="range" id="bm-p" min="0" max="50" value="20"></label>
+<label class="f">Border <input type="range" id="bm-b" min="0" max="14" value="4"></label>
+<label class="f">Margin <input type="range" id="bm-m" min="0" max="40" value="16"></label>
+</div>
+<div class="bmw"><div class="bm" id="bm">Isi elemen</div></div>
+<pre><code id="bm-c"></code></pre>
+</div>
+
+<h3>Layout dengan Flexbox</h3>
+<p>Flexbox menata item dalam satu arah (baris atau kolom) dan mengatur perataan serta jarak antar item. Aktifkan dengan <code>display: flex</code> pada elemen induk.</p>
+<div class="lab">
+<h3>Lab 2: Flexbox playground</h3>
+<div class="row">
+<label class="f">flex-direction<select id="fx-d"><option>row</option><option>column</option><option>row-reverse</option></select></label>
+<label class="f">justify-content<select id="fx-j"><option>flex-start</option><option>center</option><option>flex-end</option><option>space-between</option><option>space-around</option></select></label>
+<label class="f">align-items<select id="fx-a"><option>stretch</option><option>flex-start</option><option>center</option><option>flex-end</option></select></label>
+<label class="f">flex-wrap<select id="fx-w"><option>nowrap</option><option>wrap</option></select></label>
+<label class="f">gap (px)<input type="range" id="fx-g" min="0" max="30" value="8"></label>
+</div>
+<div class="fx" id="fx"><div>1</div><div>2</div><div>3</div><div>4</div></div>
+<pre><code id="fx-c"></code></pre>
+</div>
+
+<h3>Layout responsif</h3>
+<p>Layout responsif menyesuaikan tampilan dengan lebar layar. Tiga kunci utamanya:</p>
+<ol>
+<li><b>Meta viewport</b> di <code>&lt;head&gt;</code>: <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>. Tanpa ini, HP menampilkan halaman seperti layar komputer yang diperkecil.</li>
+<li><b>Ukuran fleksibel:</b> pakai <code>%</code>, <code>fr</code>, dan <code>max-width: 100%</code> pada gambar.</li>
+<li><b>Media query</b> untuk mengubah aturan pada lebar tertentu (breakpoint).</li>
+</ol>
+<pre><code>.grid { display: grid; gap: 8px; grid-template-columns: 1fr; }   /* HP: 1 kolom */
+
+@media (min-width: 500px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }               /* tablet: 2 kolom */
+}
+@media (min-width: 760px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }               /* desktop: 3 kolom */
+}</code></pre>
+<div class="lab">
+<h3>Lab 3: Geser lebar layar</h3>
+<label class="f">Lebar layar simulasi: <b id="rw-v">360 px</b><input type="range" id="rw" min="280" max="760" value="360"></label>
+<p>Status: <span class="pill" id="rw-s"></span></p>
+<iframe id="rw-f" title="Simulasi responsif" style="width:360px;max-width:100%;height:230px;margin:0 auto"></iframe>
+</div>
+</section>
+<div class="pn"><a href="html.html">← HTML</a><a href="js.html">JavaScript →</a></div>
+</main>
+</div>
+<script src="../js/main.js"></script>
+<script src="../js/lab-css.js"></script>
+</body>
+</html>

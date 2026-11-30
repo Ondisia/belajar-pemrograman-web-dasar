@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HTML - Belajar Web Interaktif Kelas X SMK</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="wrap">
+<aside>
+<h1>Belajar Web Interaktif</h1>
+<p>Kelas X SMK · HTML, CSS, JavaScript</p>
+<nav id="nav">
+<a href="../index.html">Beranda</a>
+<a href="html.html" aria-current="true">1. HTML <span class="done" id="d-html">✔</span></a>
+<a href="css.html">2. CSS <span class="done" id="d-css">✔</span></a>
+<a href="js.html">3. JavaScript <span class="done" id="d-js">✔</span></a>
+<a href="kuis.html">Kuis <span class="done" id="d-kuis">✔</span></a>
+</nav>
+<button id="theme" type="button">Ganti tema</button>
+</aside>
+<main>
+<section class="panel on" id="p-html">
+<h2>HTML</h2>
+<p class="lead">HTML (HyperText Markup Language) adalah bahasa penanda yang menyusun isi halaman web: judul, paragraf, gambar, tautan, tabel, dan formulir.</p>
+
+<details open><summary>Struktur dasar dokumen</summary>
+<p>Setiap halaman HTML memiliki kerangka yang sama. <code>&lt;head&gt;</code> berisi informasi halaman, sedangkan <code>&lt;body&gt;</code> berisi hal yang tampil di layar.</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Halaman Pertamaku&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Halo, Dunia!&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</details>
+
+<details><summary>Elemen, tag, dan atribut</summary>
+<p>Elemen terdiri dari tag pembuka, isi, dan tag penutup. Atribut menambah informasi pada tag pembuka dengan pola <code>nama="nilai"</code>.</p>
+<pre><code>&lt;a href="https://example.com" target="_blank"&gt;Kunjungi situs&lt;/a&gt;
+&lt;img src="foto.jpg" alt="Foto kegiatan praktik"&gt;</code></pre>
+<p>Tag kosong seperti <code>&lt;img&gt;</code>, <code>&lt;br&gt;</code>, dan <code>&lt;hr&gt;</code> tidak memiliki tag penutup. Atribut <code>alt</code> wajib diisi agar gambar bisa dipahami pembaca layar.</p>
+</details>
+
+<details><summary>Tag yang paling sering dipakai</summary>
+<div class="tw"><table>
+<tr><th>Tag</th><th>Fungsi</th></tr>
+<tr><td><code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code></td><td>Judul, dari yang terpenting (h1) sampai terkecil (h6)</td></tr>
+<tr><td><code>&lt;p&gt;</code></td><td>Paragraf</td></tr>
+<tr><td><code>&lt;a&gt;</code></td><td>Tautan ke halaman lain</td></tr>
+<tr><td><code>&lt;img&gt;</code></td><td>Gambar</td></tr>
+<tr><td><code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, <code>&lt;li&gt;</code></td><td>Daftar tak berurut, berurut, dan itemnya</td></tr>
+<tr><td><code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;td&gt;</code></td><td>Tabel, baris, dan sel</td></tr>
+<tr><td><code>&lt;form&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;button&gt;</code></td><td>Formulir dan kontrolnya</td></tr>
+<tr><td><code>&lt;div&gt;</code>, <code>&lt;span&gt;</code></td><td>Pembungkus blok dan pembungkus teks</td></tr>
+</table></div>
+</details>
+
+<details><summary>Elemen semantik</summary>
+<p>Gunakan tag yang menjelaskan makna bagian halaman: <code>&lt;header&gt;</code> (kepala), <code>&lt;nav&gt;</code> (menu), <code>&lt;main&gt;</code> (isi utama), <code>&lt;section&gt;</code> (bagian), <code>&lt;article&gt;</code> (artikel), <code>&lt;aside&gt;</code> (sisi), dan <code>&lt;footer&gt;</code> (kaki). Struktur seperti ini lebih rapi dibaca, lebih ramah mesin pencari, dan lebih mudah diakses.</p>
+</details>
+
+<details><summary>Teks dan pemformatan</summary>
+<p>Tag teks tidak hanya mengubah tampilan, tetapi juga menandai makna:</p>
+<div class="tw"><table>
+<tr><th>Tag</th><th>Makna</th></tr>
+<tr><td><code>&lt;strong&gt;</code></td><td>Teks penting (tampil tebal)</td></tr>
+<tr><td><code>&lt;em&gt;</code></td><td>Penekanan (tampil miring)</td></tr>
+<tr><td><code>&lt;mark&gt;</code></td><td>Teks yang disorot</td></tr>
+<tr><td><code>&lt;sub&gt;</code>, <code>&lt;sup&gt;</code></td><td>Subskrip (H<sub>2</sub>O) dan superskrip (x<sup>2</sup>)</td></tr>
+<tr><td><code>&lt;blockquote&gt;</code></td><td>Kutipan panjang</td></tr>
+<tr><td><code>&lt;pre&gt;</code></td><td>Teks yang mempertahankan spasi dan baris apa adanya</td></tr>
+</table></div>
+<p>Browser menggabungkan spasi atau baris kosong berurutan menjadi satu spasi. Untuk menampilkan karakter khusus gunakan entitas: <code>&amp;lt;</code> menampilkan &lt;, <code>&amp;amp;</code> menampilkan &amp;, dan <code>&amp;copy;</code> menampilkan &copy;. Komentar ditulis <code>&lt;!-- catatan --&gt;</code> dan tidak tampil di layar.</p>
+</details>
+
+<details><summary>Tautan: absolut, relatif, anchor, dan email</summary>
+<pre><code>&lt;a href="https://example.com"&gt;Absolut (situs lain)&lt;/a&gt;
+&lt;a href="profil.html"&gt;Relatif (satu folder)&lt;/a&gt;
+&lt;a href="../index.html"&gt;Relatif (naik satu folder)&lt;/a&gt;
+&lt;a href="#kontak"&gt;Anchor (loncat ke id="kontak")&lt;/a&gt;
+&lt;a href="mailto:nama@email.com"&gt;Kirim email&lt;/a&gt;
+&lt;a href="tel:+62812345678"&gt;Telepon&lt;/a&gt;</code></pre>
+<p>Path relatif lebih aman untuk proyek sendiri karena tetap berfungsi saat folder dipindahkan. Gunakan nama file huruf kecil tanpa spasi, misalnya <code>profil-saya.html</code>.</p>
+</details>
+
+<details><summary>Daftar dan tabel lanjutan</summary>
+<p>Daftar bisa bersarang (nested) dengan menaruh <code>&lt;ul&gt;</code> atau <code>&lt;ol&gt;</code> di dalam <code>&lt;li&gt;</code>. Tabel yang rapi memakai bagian-bagian berikut:</p>
+<pre><code>&lt;table&gt;
+  &lt;caption&gt;Nilai Semester&lt;/caption&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Mapel&lt;/th&gt;&lt;th&gt;Nilai&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;Informatika&lt;/td&gt;&lt;td&gt;88&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;&lt;tr&gt;&lt;td colspan="2"&gt;Rata-rata: 88&lt;/td&gt;&lt;/tr&gt;&lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+<p><code>colspan</code> menggabungkan sel ke samping, <code>rowspan</code> menggabungkan sel ke bawah. Tabel dipakai untuk data, bukan untuk mengatur tata letak halaman.</p>
+</details>
+
+<details><summary>Formulir dan jenis input</summary>
+<pre><code>&lt;form action="/kirim" method="post"&gt;
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input type="email" id="email" name="email" required&gt;
+
+  &lt;input type="radio" name="kelas" value="X"&gt; X
+  &lt;input type="checkbox" name="setuju"&gt; Saya setuju
+
+  &lt;select name="jurusan"&gt;
+    &lt;option&gt;RPL&lt;/option&gt;&lt;option&gt;TKJ&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;textarea name="pesan" rows="3"&gt;&lt;/textarea&gt;
+  &lt;button type="submit"&gt;Kirim&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+<p>Jenis input lain: <code>password</code>, <code>number</code>, <code>date</code>, <code>file</code>, <code>range</code>, dan <code>color</code>. Atribut <code>for</code> pada label harus sama dengan <code>id</code> input agar label bisa diklik. Atribut <code>required</code> mewajibkan isian, dan <code>name</code> diperlukan agar data terkirim.</p>
+</details>
+
+<details><summary>Audio, video, dan iframe</summary>
+<pre><code>&lt;video src="klip.mp4" controls width="320"&gt;&lt;/video&gt;
+&lt;audio src="lagu.mp3" controls&gt;&lt;/audio&gt;
+&lt;iframe src="https://example.com" title="Contoh"&gt;&lt;/iframe&gt;</code></pre>
+<p>Atribut <code>controls</code> menampilkan tombol putar. <code>&lt;iframe&gt;</code> menyisipkan halaman lain ke dalam halamanmu, misalnya peta atau video yang disematkan.</p>
+</details>
+
+<details><summary>Atribut global: id, class, title, dan data-*</summary>
+<p>Atribut ini bisa dipasang di hampir semua tag. <code>id</code> bersifat unik dan dipakai untuk anchor, CSS, serta JavaScript. <code>class</code> boleh dipakai berulang dan boleh berisi beberapa nama (<code>class="kartu aktif"</code>). <code>title</code> memunculkan tooltip, <code>hidden</code> menyembunyikan elemen, dan <code>data-*</code> menyimpan data kustom, misalnya <code>data-harga="5000"</code> yang bisa dibaca JavaScript.</p>
+</details>
+
+<details><summary>Kebiasaan baik menulis HTML</summary>
+<ul>
+<li>Beri indentasi (menjorok) pada tag yang bersarang agar mudah dibaca.</li>
+<li>Tulis nama tag dan atribut dengan huruf kecil, dan tutup setiap tag yang perlu ditutup.</li>
+<li>Pakai satu <code>&lt;h1&gt;</code> per halaman dan urutkan judul tanpa melompat (h1, h2, h3).</li>
+<li>Selalu isi <code>alt</code> pada gambar dan <code>lang</code> pada tag html.</li>
+<li>Cek kodemu dengan W3C Markup Validator (validator.w3.org) untuk menemukan kesalahan penulisan.</li>
+</ul>
+</details>
+
+<h3>Tata cara penggunaan HTML</h3>
+<p class="lead" style="margin-bottom:8px">Centang langkah yang sudah kamu kerjakan.</p>
+<ul class="steps" id="steps-html">
+<li><label><input type="checkbox"><span><b>Siapkan editor teks.</b> Gunakan Notepad, atau lebih nyaman Visual Studio Code.</span></label></li>
+<li><label><input type="checkbox"><span><b>Buat folder proyek,</b> misalnya <code>belajar-web</code>, agar file rapi di satu tempat.</span></label></li>
+<li><label><input type="checkbox"><span><b>Buat file baru dan simpan</b> dengan nama <code>index.html</code>. Pastikan ekstensinya <code>.html</code>, bukan <code>.txt</code>.</span></label></li>
+<li><label><input type="checkbox"><span><b>Tulis struktur dasar</b> dokumen HTML, lalu isi <code>&lt;body&gt;</code> dengan judul dan paragraf.</span></label></li>
+<li><label><input type="checkbox"><span><b>Simpan (Ctrl + S)</b> setiap selesai mengubah kode.</span></label></li>
+<li><label><input type="checkbox"><span><b>Buka file di browser</b> dengan klik dua kali pada <code>index.html</code>. Setelah mengubah kode, muat ulang halaman (F5).</span></label></li>
+<li><label><input type="checkbox"><span><b>Periksa hasil.</b> Jika tampilan tidak sesuai, cek tag yang lupa ditutup atau salah ketik.</span></label></li>
+</ul>
+
+<div class="lab">
+<h3>Lab HTML: ubah kode, lihat hasilnya</h3>
+<div class="row">
+<button class="b" data-pre="dasar">Contoh dasar</button>
+<button class="b" data-pre="tabel">Contoh tabel</button>
+<button class="b" data-pre="form">Contoh formulir</button>
+</div>
+<div class="split"><textarea id="h-code" spellcheck="false" aria-label="Kode HTML"></textarea><iframe id="h-out" title="Hasil HTML" sandbox></iframe></div>
+</div>
+</section>
+<div class="pn"><a href="../index.html">← Beranda</a><a href="css.html">CSS →</a></div>
+</main>
+</div>
+<script src="../js/main.js"></script>
+<script src="../js/lab-html.js"></script>
+</body>
+</html>
